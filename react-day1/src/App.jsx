@@ -1,3 +1,5 @@
+import { useState } from "react"
+
 const slills = [
   { id: 1, name:"React", goal:"コンポーネントとpropsに慣れる"},
   { id: 2, name: "Next.js", goal: "ページとルーティングを覚える" },
@@ -6,10 +8,15 @@ const slills = [
 ]
 
 function ProfileCard({name, goal}) {
+  const[done, setDone] =useState(false)
   return (
     <section>
       <h1>{name}</h1>
       <p>目標：{goal}</p>
+      <p>{done ? "完了" : "未完了"}</p>
+      <button onClick={()=> setDone(!done)}>
+        {done ? "未完了に戻す" : "完了にする"}
+      </button>
     </section>
   )
 }
