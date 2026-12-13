@@ -1,8 +1,8 @@
-import { useState , useEffect} from "react"
+import { useState, useEffect } from "react"
 
 
 const initialSkills = [
-  { id: 1, name:"React", goal:"コンポーネントとpropsに慣れる"},
+  { id: 1, name: "React", goal: "コンポーネントとpropsに慣れる" },
   { id: 2, name: "Next.js", goal: "ページとルーティングを覚える" },
   { id: 3, name: "フリーランス", goal: "3ヶ月以内に初案件を取る" },
   { id: 4, name: "月収", goal: "100万円" },
@@ -25,61 +25,79 @@ function ProfileCard({ name, goal, done, onToggle, onDelete }) {
 }
 
 export default function App() {
-const [skills, setSkills] = useState(() => {
-  const saved = localStorage.getItem("skills")
-  return saved ? JSON.parse(saved) : initialSkills
-})
-  const [text,setText] = useState("")
+  const [skills, setSkills] = useState(() => {
+    const saved = localStorage.getItem("skills")
+    return saved ? JSON.parse(saved) : initialSkills
+  })
+  const [text, setText] = useState("")
+  const [filter, setFilter] = useState("all")
 
-useEffect(() => {
-  localStorage.setItem("skills", JSON.stringify(skills))
-}, [skills])
+
+  useEffect(() => {
+    localStorage.setItem("skills", JSON.stringify(skills))
+  }, [skills])
 
   function handleSubmit(event) {
     event.preventDefault()
-    if (text.trim() ==="") return
+    if (text.trim() === "") return
 
     setSkills([
       ...skills,
-      {id: Date.now(),name: text, goal: "これから決める", done: false},
+      { id: Date.now(), name: text, goal: "これから決める", done: false },
     ])
     setText("")
   }
 
-function handleToggle(id) {
-  setSkills(
-    skills.map((skill) => 
-    skill.id === id ? {...skill, done: !skill.done} :skill
+  function handleToggle(id) {
+    console.log("親が受け取ったID:", id)
+    setSkills(
+      skills.map((skill) =>
+        skill.id === id ? { ...skill, done: !skill.done } : skill
+      )
     )
-  )
-}
+  }
 
 
-function handleDelete(id) {
-  setSkills(skills.filter((skill) => skill.id !== id))
-}
+  function handleDelete(id) {
+    setSkills(skills.filter((skill) => skill.id !== id))
+  }
+
+  const filteredSkills = skills.filter((skill) => {
+    if (filter === "done") return skill.done
+    if (filter === "todo") return !skill.done
+    return true
+  })
+
 
 
   return (
     <main>
-<form onSubmit={handleSubmit}>
-  <input
-  value={text}
-  onChange={(event) => setText(event.target.value)}
-  placeholder="新しいスキル名"
-  />
-  <button type="submit">追加</button>
-</form>
+      <form onSubmit={handleSubmit}>
+        <input
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          placeholder="新しいスキル名"
+        />
+        <button type="submit">追加</button>
+      </form>
 
+      <div>
+        <button onClick={() => setFilter("all")}>すべて</button>
+        <button onClick={() => setFilter("todo")}>未完了</button>
+        <button onClick={() => setFilter("done")}>完了</button>
+      </div>
+      <p>
+        {skills.filter((skill) => skill.done).length} / {skills.length}完了
+      </p>
 
-      {skills.map((skill) => (
-        <ProfileCard 
-        key={skill.id} 
-        name={skill.name} 
-        goal={skill.goal} 
-        done={skill.done}
-        onToggle={() => handleToggle(skill.id)}
-        onDelete={() => handleDelete(skill.id)}
+      {filteredSkills.map((skill) => (
+        <ProfileCard
+          key={skill.id}
+          name={skill.name}
+          goal={skill.goal}
+          done={skill.done}
+          onToggle={() => handleToggle(skill.id)}
+          onDelete={() => handleDelete(skill.id)}
         />
       ))}
     </main>
