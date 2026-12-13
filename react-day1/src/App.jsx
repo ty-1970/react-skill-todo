@@ -1,31 +1,86 @@
-import { useState } from "react"
+import { useState , useEffect} from "react"
 
-const slills = [
+
+const initialSkills = [
   { id: 1, name:"React", goal:"コンポーネントとpropsに慣れる"},
   { id: 2, name: "Next.js", goal: "ページとルーティングを覚える" },
   { id: 3, name: "フリーランス", goal: "3ヶ月以内に初案件を取る" },
   { id: 4, name: "月収", goal: "100万円" },
 ]
 
-function ProfileCard({name, goal}) {
-  const[done, setDone] =useState(false)
+
+
+function ProfileCard({ name, goal, done, onToggle, onDelete }) {
   return (
     <section>
-      <h1>{name}</h1>
+      <h2>{name}</h2>
       <p>目標：{goal}</p>
       <p>{done ? "完了" : "未完了"}</p>
-      <button onClick={()=> setDone(!done)}>
+      <button onClick={onToggle}>
         {done ? "未完了に戻す" : "完了にする"}
       </button>
+      <button onClick={onDelete}>削除</button>
     </section>
   )
 }
 
 export default function App() {
+const [skills, setSkills] = useState(() => {
+  const saved = localStorage.getItem("skills")
+  return saved ? JSON.parse(saved) : initialSkills
+})
+  const [text,setText] = useState("")
+
+useEffect(() => {
+  localStorage.setItem("skills", JSON.stringify(skills))
+}, [skills])
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    if (text.trim() ==="") return
+
+    setSkills([
+      ...skills,
+      {id: Date.now(),name: text, goal: "これから決める", done: false},
+    ])
+    setText("")
+  }
+
+function handleToggle(id) {
+  setSkills(
+    skills.map((skill) => 
+    skill.id === id ? {...skill, done: !skill.done} :skill
+    )
+  )
+}
+
+
+function handleDelete(id) {
+  setSkills(skills.filter((skill) => skill.id !== id))
+}
+
+
   return (
     <main>
-      {slills.map((skill) => (
-        <ProfileCard key={skill.id} name={skill.name} goal={skill.goal} />
+<form onSubmit={handleSubmit}>
+  <input
+  value={text}
+  onChange={(event) => setText(event.target.value)}
+  placeholder="新しいスキル名"
+  />
+  <button type="submit">追加</button>
+</form>
+
+
+      {skills.map((skill) => (
+        <ProfileCard 
+        key={skill.id} 
+        name={skill.name} 
+        goal={skill.goal} 
+        done={skill.done}
+        onToggle={() => handleToggle(skill.id)}
+        onDelete={() => handleDelete(skill.id)}
+        />
       ))}
     </main>
   )
