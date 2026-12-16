@@ -29,7 +29,7 @@ function ProfileCard({ name, goal, done, onToggle, onDelete, onUpdate }) {
 
 
   return (
-    <section>
+    <section className={done ? "card done" : "card"}>
       {isEditing ? (
         <div>
           <input value={draftName} onChange={(e) => setDraftName(e.target.value)} />
