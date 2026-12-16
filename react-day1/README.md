@@ -1,16 +1,36 @@
-# React + Vite
+# スキル管理アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React学習の1作目として作成した、スキルと目標を管理するTODOアプリです。
+身につけたいスキルをカードで登録し、完了状態を管理できます。
 
-Currently, two official plugins are available:
+## 機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- スキルカードの追加
+- 名前と目標の編集（保存・キャンセル）
+- 完了／未完了の切り替え
+- カードの削除
+- すべて／未完了／完了での絞り込み表示
+- 完了数の表示
+- ブラウザへの保存（再読み込みしても保持）
 
-## React Compiler
+## 使用技術
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- JavaScript
+- CSS
+- localStorage
 
-## Expanding the Oxlint configuration
+## ローカルでの起動方法
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+工夫した点
+状態は親コンポーネントで一元管理し、子コンポーネントにはpropsで渡す形にした
+編集時は下書きを子側で持ち、保存時に親へ通知することでキャンセルを可能にした
+完了状態でカードの色を変え、一覧で見分けられるようにした
+今後の改善
+公開URLの追加
+目標の入力欄を分ける
+並び替え機能
