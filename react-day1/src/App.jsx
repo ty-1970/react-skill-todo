@@ -29,7 +29,7 @@ function ProfileCard({ name, goal, done, onToggle, onDelete, onUpdate }) {
 
 
   return (
-    <section>
+    <section className={done ? "card done" : "card"}>
       {isEditing ? (
         <div>
           <input value={draftName} onChange={(e) => setDraftName(e.target.value)} />
@@ -110,6 +110,7 @@ export default function App() {
 
   return (
     <main>
+    <h1>スキル管理</h1>
       <form onSubmit={handleSubmit}>
         <input
           value={text}
