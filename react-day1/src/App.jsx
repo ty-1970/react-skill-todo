@@ -5,7 +5,7 @@ const initialSkills = [
   { id: 1, name: "React", goal: "コンポーネントとpropsに慣れる" },
   { id: 2, name: "Next.js", goal: "ページとルーティングを覚える" },
   { id: 3, name: "フリーランス", goal: "3ヶ月以内に初案件を取る" },
-  { id: 4, name: "月収", goal: "100万円" },
+  { id: 4, name: "Github", goal: "チーム開発に必要なスキルを身につける" },
 ]
 
 
