@@ -110,6 +110,7 @@ export default function App() {
 
   return (
     <main>
+    <h1>スキル管理</h1>
       <form onSubmit={handleSubmit}>
         <input
           value={text}
