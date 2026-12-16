@@ -10,9 +10,39 @@ const initialSkills = [
 
 
 
-function ProfileCard({ name, goal, done, onToggle, onDelete }) {
+function ProfileCard({ name, goal, done, onToggle, onDelete, onUpdate }) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [draftName, setDraftName] = useState(name)
+  const [draftGoal, setDraftGoal] = useState(goal)
+
+  function handleSave() {
+    if (draftName.trim() === "") return
+    onUpdate(draftName, draftGoal)
+    setIsEditing(false)
+  }
+
+  function handleCancel() {
+    setDraftName(name)
+    setDraftGoal(goal)
+    setIsEditing(false)
+  }
+
+
   return (
     <section>
+      {isEditing ? (
+        <div>
+          <input value={draftName} onChange={(e) => setDraftName(e.target.value)} />
+          <input value={draftGoal} onChange={(e) => setDraftGoal(e.target.value)} />
+          <button onClick={handleSave}>保存</button>
+          <button onClick={handleCancel}>キャンセル</button>
+
+        </div>
+      ) : (
+        <button onClick={() => setIsEditing(true)}>編集</button>
+
+      )}
+
       <h2>{name}</h2>
       <p>目標：{goal}</p>
       <p>{done ? "完了" : "未完了"}</p>
@@ -49,7 +79,6 @@ export default function App() {
   }
 
   function handleToggle(id) {
-    console.log("親が受け取ったID:", id)
     setSkills(
       skills.map((skill) =>
         skill.id === id ? { ...skill, done: !skill.done } : skill
@@ -57,10 +86,19 @@ export default function App() {
     )
   }
 
-
   function handleDelete(id) {
     setSkills(skills.filter((skill) => skill.id !== id))
   }
+
+
+  function handleUpdate(id, name, goal) {
+    setSkills(
+      skills.map((skill) =>
+        skill.id === id ? { ...skill, name, goal }
+          : skill)
+    )
+  }
+
 
   const filteredSkills = skills.filter((skill) => {
     if (filter === "done") return skill.done
@@ -98,6 +136,7 @@ export default function App() {
           done={skill.done}
           onToggle={() => handleToggle(skill.id)}
           onDelete={() => handleDelete(skill.id)}
+          onUpdate={(name, goal) => handleUpdate(skill.id, name, goal)}
         />
       ))}
     </main>
